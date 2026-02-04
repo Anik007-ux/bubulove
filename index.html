@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Mridula ❤️</title>
+
+<style>
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+overflow-x:hidden;
+}
+
+.page{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.name{
+font-size:clamp(40px,8vw,70px);
+font-weight:bold;
+background:linear-gradient(90deg,#ff2e63,#ff9a9e,#fad0c4,#ff2e63);
+background-size:300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:shine 6s linear infinite;
+}
+
+@keyframes shine{
+0%{background-position:0%}
+100%{background-position:300%}
+}
+
+button{
+padding:14px 28px;
+font-size:18px;
+border:none;
+border-radius:30px;
+margin:10px;
+cursor:pointer;
+background:#ff2e63;
+color:white;
+}
+
+#noBtn{
+background:gray;
+position:absolute;
+}
+
+.story{
+max-width:700px;
+font-size:20px;
+line-height:1.7;
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.story.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+animation:floatUp 5s linear infinite;
+}
+
+@keyframes floatUp{
+from{transform:translateY(0);opacity:1;}
+to{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<div class="name">Mridula ❤️</div>
+<h2>Will You Be My Valentine</h2>
+<button onclick="goPage2()">Yes ❤️</button>
+<button id="noBtn">No 😢</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2" style="display:none">
+<h2>Will You Go On Date With Me</h2>
+<button onclick="goMain()">Lets See 😉</button>
+<button onclick="goNo()">No Now 😏</button>
+</div>
+
+<!-- MAIN PAGE -->
+<div class="page" id="mainPage" style="display:none">
+<h2>Since 2 Sept 2023 ❤️</h2>
+<h1 id="counter"></h1>
+<button onclick="showPassword()">Secret Bubu Page 🔐</button>
+</div>
+
+<!-- PASSWORD PAGE -->
+<div class="page" id="passwordPage" style="display:none">
+<h2>Enter Secret Password</h2>
+<input id="pass" type="password" placeholder="DD/MM/YYYY">
+<button onclick="checkPass()">Unlock</button>
+</div>
+
+<!-- STORY PAGE -->
+<div class="page" id="storyPage" style="display:none">
+<h1>Bhatia Park ❤️</h1>
+
+<div class="story">
+2 September 2023 <br><br>
+Jab tum mere samne thi <br>
+Mujhe laga duniya ruk gayi hai <br><br>
+Tum sirf meri girlfriend nahi <br>
+Tum meri safest place ho <br><br>
+Sach bolu <br>
+Main hamesha tumhare saath rahunga ❤️
+</div>
+
+</div>
+
+<script>
+
+/* NO BUTTON RUN */
+let noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+noBtn.style.left=Math.random()*80+"vw";
+noBtn.style.top=Math.random()*80+"vh";
+});
+
+/* PAGE NAV */
+function goPage2(){
+page1.style.display="none";
+page2.style.display="flex";
+}
+
+function goMain(){
+page2.style.display="none";
+mainPage.style.display="flex";
+}
+
+function goNo(){
+page2.style.display="none";
+alert("Attitude madam 😏 phir bhi date pe le jaunga ❤️");
+goMain();
+}
+
+/* LOVE COUNTER */
+let startDate=new Date("Sept 2 2023");
+
+setInterval(()=>{
+let now=new Date();
+let diff=now-startDate;
+let days=Math.floor(diff/(1000*60*60*24));
+counter.innerText=days+" Days Together ❤️";
+},1000);
+
+/* PASSWORD CHECK (02/09/2023) */
+function showPassword(){
+mainPage.style.display="none";
+passwordPage.style.display="flex";
+}
+
+function checkPass(){
+let input=pass.value.trim();
+
+if(input==="02/09/2023"){
+passwordPage.style.display="none";
+storyPage.style.display="flex";
+
+setTimeout(()=>{
+document.querySelector(".story").classList.add("show");
+},300);
+
+}else{
+alert("Wrong password 😏");
+}
+}
+
+/* HEARTS */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(Math.random()*20+10)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},400);
+
+</script>
+
+</body>
+</html>
